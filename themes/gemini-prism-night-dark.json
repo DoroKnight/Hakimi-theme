@@ -1,0 +1,62 @@
+{
+  "id": "gemini-prism-night-dark",
+  "label": "Gemini Starlight Prism",
+  "mode": "dark",
+  "seeds": {
+    "background": "#12152E",
+    "foreground": "#F0F2FF",
+    "primary": "#9BA4FF",
+    "primaryForeground": "#10132B",
+    "codeForeground": "#E2B8FF",
+    "sidebar": "#0B0E24",
+    "card": "#1B1F40EB",
+    "homeGlow": "#8A94FF3D",
+    "border": "#A5B0FF2E",
+    "cardBorder": "#C0A8FF3D",
+    "link": "#8CC8FF",
+    "success": "#5EEAD4",
+    "warning": "#FCD34D",
+    "error": "#FB7185",
+    "sidebarStrong": "#080A1C",
+    "cardStrong": "#21264D",
+    "borderStrong": "#A5B0FF4D",
+    "cardBorderStrong": "#C0A8FF5C"
+  },
+  "syntax": {
+    "comment": "#9AA5CE",
+    "punctuation": "#B6C2E8",
+    "property": "#8CC5FF",
+    "deleted": "#FB7185",
+    "inserted": "#5EEAD4",
+    "tag": "#F0ABFC",
+    "constant": "#FCD34D",
+    "number": "#FDBA74",
+    "string": "#86EFAC",
+    "attrName": "#E2B8FF",
+    "builtin": "#7DD3FC",
+    "operator": "#A5B4FC",
+    "variable": "#F0F2FF",
+    "attrValue": "#86EFAC",
+    "keyword": "#C4B5FD",
+    "function": "#93C5FD",
+    "className": "#F5D0FE",
+    "regex": "#F9A8D4"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/prism-dark-home.webp",
+      "rendering": "auto",
+      "opacity": 0.95
+    },
+    "chat": {
+      "src": "assets/prism-dark-home.webp",
+      "rendering": "auto",
+      "opacity": 0.56
+    },
+    "chatColumn": {
+      "src": "assets/prism-dark-column.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

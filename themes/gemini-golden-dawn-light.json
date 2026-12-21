@@ -1,0 +1,62 @@
+{
+  "id": "gemini-golden-dawn-light",
+  "label": "Gemini Golden Dawn",
+  "mode": "light",
+  "seeds": {
+    "background": "#FAF8FA",
+    "foreground": "#23243B",
+    "primary": "#4A56C8",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#8D5408",
+    "sidebar": "#EDEAF4",
+    "card": "#FFFFFFF2",
+    "homeGlow": "#F4CF8240",
+    "border": "#6D6A962B",
+    "cardBorder": "#8D764236",
+    "link": "#3750BD",
+    "success": "#18754C",
+    "warning": "#945B06",
+    "error": "#BC2C53",
+    "sidebarStrong": "#E2DDEC",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#6D6A9652",
+    "cardBorderStrong": "#8D76425C"
+  },
+  "syntax": {
+    "comment": "#666270",
+    "punctuation": "#545266",
+    "property": "#3450B0",
+    "deleted": "#B3244D",
+    "inserted": "#176E48",
+    "tag": "#8C3C8F",
+    "constant": "#6935B8",
+    "number": "#8A5006",
+    "string": "#1E6B4F",
+    "attrName": "#8A5006",
+    "builtin": "#2B5E98",
+    "operator": "#4250B5",
+    "variable": "#23243B",
+    "attrValue": "#1E6B4F",
+    "keyword": "#5F3CC4",
+    "function": "#2E4FB5",
+    "className": "#804B12",
+    "regex": "#9C2F5B"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/dawn-light-home.webp",
+      "rendering": "auto",
+      "opacity": 0.95
+    },
+    "chat": {
+      "src": "assets/dawn-light-home.webp",
+      "rendering": "auto",
+      "opacity": 0.60
+    },
+    "chatColumn": {
+      "src": "assets/dawn-light-column.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

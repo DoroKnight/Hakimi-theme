@@ -1,0 +1,62 @@
+{
+  "id": "gemini-clear-sky-dark",
+  "label": "Gemini Clear Sky",
+  "mode": "dark",
+  "seeds": {
+    "background": "#12162C",
+    "foreground": "#EEF2FF",
+    "primary": "#8FA4FF",
+    "primaryForeground": "#111528",
+    "codeForeground": "#D8B4FE",
+    "sidebar": "#0C1026",
+    "card": "#1A2040EB",
+    "homeGlow": "#7B8CFF38",
+    "border": "#9EB2FF2E",
+    "cardBorder": "#B4A2FF3D",
+    "link": "#8CC5FF",
+    "success": "#5EEAD4",
+    "warning": "#FCD34D",
+    "error": "#FB7185",
+    "sidebarStrong": "#080B1C",
+    "cardStrong": "#1F264A",
+    "borderStrong": "#9EB2FF4D",
+    "cardBorderStrong": "#B4A2FF5C"
+  },
+  "syntax": {
+    "comment": "#99A6CC",
+    "punctuation": "#B6C2E8",
+    "property": "#8CC5FF",
+    "deleted": "#FB7185",
+    "inserted": "#5EEAD4",
+    "tag": "#F0ABFC",
+    "constant": "#FCD34D",
+    "number": "#FDBA74",
+    "string": "#86EFAC",
+    "attrName": "#D8B4FE",
+    "builtin": "#7DD3FC",
+    "operator": "#A5B4FC",
+    "variable": "#EEF2FF",
+    "attrValue": "#86EFAC",
+    "keyword": "#C4B5FD",
+    "function": "#93C5FD",
+    "className": "#F5D0FE",
+    "regex": "#F9A8D4"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/sky-dark-home.webp",
+      "rendering": "auto",
+      "opacity": 0.95
+    },
+    "chat": {
+      "src": "assets/sky-dark-home.webp",
+      "rendering": "auto",
+      "opacity": 0.56
+    },
+    "chatColumn": {
+      "src": "assets/sky-dark-column.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

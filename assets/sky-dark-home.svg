@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <style>
+      @keyframes nightDriftA {
+        0%, 100% { transform: translate(0px, 0px) scale(1); opacity: 0.78; }
+        50% { transform: translate(36px, 18px) scale(1.06); opacity: 0.96; }
+      }
+      @keyframes nightDriftB {
+        0%, 100% { transform: translate(0px, 0px) scale(1.02); opacity: 0.68; }
+        50% { transform: translate(-40px, 16px) scale(0.96); opacity: 0.9; }
+      }
+      @keyframes nightFloat {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-10px) rotate(5deg); }
+      }
+      @keyframes nightTwinkle {
+        0%, 100% { opacity: 0.3; transform: scale(0.9); }
+        50% { opacity: 0.98; transform: scale(1.1); }
+      }
+      @keyframes nightSpin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      .na-a { animation: nightDriftA 18s ease-in-out infinite; transform-origin: 460px 180px; }
+      .na-b { animation: nightDriftB 21s ease-in-out infinite; transform-origin: 1160px 210px; }
+      .nf-a { animation: nightFloat 9.5s ease-in-out infinite; }
+      .nf-b { animation: nightFloat 12s ease-in-out -4s infinite; }
+      .ntw-a { animation: nightTwinkle 7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .ntw-b { animation: nightTwinkle 9.5s ease-in-out -3s infinite; transform-box: fill-box; transform-origin: center; }
+      .ntw-c { animation: nightTwinkle 12.5s ease-in-out -6s infinite; transform-box: fill-box; transform-origin: center; }
+      .nring { animation: nightSpin 24s linear infinite; transform-origin: 800px 260px; opacity: 0.45; }
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; }
+      }
+    </style>
+    <linearGradient id="nightBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1226" />
+      <stop offset="52%" stop-color="#121629" />
+      <stop offset="100%" stop-color="#1C1838" />
+    </linearGradient>
+    <radialGradient id="nebulaBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5B7FFF" stop-opacity="0.34" />
+      <stop offset="55%" stop-color="#3E4FA8" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#121629" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="nebulaViolet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#B06CE8" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#6B3FA0" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#1C1838" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="nightStar" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#8CC5FF" />
+      <stop offset="52%" stop-color="#9BA8FF" />
+      <stop offset="100%" stop-color="#E5A4FF" />
+    </linearGradient>
+    <linearGradient id="nightArc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8CC5FF" stop-opacity="0.06" />
+      <stop offset="50%" stop-color="#A5B4FC" stop-opacity="0.36" />
+      <stop offset="100%" stop-color="#E5A4FF" stop-opacity="0.08" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#nightBase)" />
+  <g class="na-a">
+    <ellipse cx="440" cy="180" rx="540" ry="270" fill="url(#nebulaBlue)" />
+  </g>
+  <g class="na-b">
+    <ellipse cx="1180" cy="210" rx="520" ry="265" fill="url(#nebulaViolet)" />
+  </g>
+
+  <g fill="none">
+    <ellipse cx="800" cy="272" rx="465" ry="155" stroke="url(#nightArc)" stroke-width="1.3" transform="rotate(-8 800 272)" />
+    <ellipse cx="800" cy="272" rx="590" ry="204" stroke="#FCD34D" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="5 11" transform="rotate(6 800 272)" />
+    <g class="nring">
+      <circle cx="800" cy="260" r="245" stroke="url(#nightArc)" stroke-width="1" stroke-dasharray="2 14" />
+    </g>
+  </g>
+
+  <g class="nf-a" style="transform-origin: 255px 180px;">
+    <g class="ntw-a">
+      <path d="M255 140 C258.5 163 272 176.5 295 180 C272 183.5 258.5 197 255 220 C251.5 197 238 183.5 215 180 C238 176.5 251.5 163 255 140 Z" fill="url(#nightStar)" opacity="0.88" />
+      <path d="M255 158 C256.8 170 264 177 278 180 C264 183 256.8 190 255 202 C253.2 190 246 183 232 180 C246 177 253.2 170 255 158 Z" fill="#FFFFFF" opacity="0.72" />
+    </g>
+  </g>
+
+  <g class="nf-b" style="transform-origin: 1345px 175px;">
+    <g class="ntw-b">
+      <path d="M1345 132 C1349 157 1363 171 1388 175 C1363 179 1349 193 1345 218 C1341 193 1327 179 1302 175 C1327 171 1341 157 1345 132 Z" fill="url(#nightStar)" opacity="0.9" />
+      <path d="M1345 152 C1347 165 1355 172 1369 175 C1355 178 1347 185 1345 198 C1343 185 1335 178 1321 175 C1335 172 1343 165 1345 152 Z" fill="#FFFFFF" opacity="0.74" />
+    </g>
+  </g>
+
+  <g class="ntw-c">
+    <path d="M1115 326 C1117 339 1124 346 1137 348 C1124 350 1117 357 1115 370 C1113 357 1106 350 1093 348 C1106 346 1113 339 1115 326 Z" fill="#E5A4FF" opacity="0.8" />
+  </g>
+  <g class="ntw-b">
+    <path d="M478 338 C479.6 349 486 355 497 357 C486 359 479.6 365 478 376 C476.4 365 470 359 459 357 C470 355 476.4 349 478 338 Z" fill="#8CC5FF" opacity="0.7" />
+  </g>
+  <g class="ntw-a">
+    <path d="M978 96 C979.5 106 985 112 995 114 C985 116 979.5 122 978 132 C976.5 122 971 116 961 114 C971 112 976.5 106 978 96 Z" fill="#FCD34D" opacity="0.78" />
+  </g>
+
+  <g fill="#EEF2FF">
+    <circle class="ntw-a" cx="178" cy="296" r="2.2" />
+    <circle class="ntw-b" cx="322" cy="126" r="1.8" />
+    <circle class="ntw-c" cx="562" cy="238" r="2" />
+    <circle class="ntw-a" cx="722" cy="146" r="1.6" />
+    <circle class="ntw-b" cx="892" cy="192" r="2" />
+    <circle class="ntw-c" cx="1068" cy="134" r="2.2" />
+    <circle class="ntw-a" cx="1226" cy="272" r="2" />
+    <circle class="ntw-b" cx="1434" cy="312" r="2.4" />
+    <circle class="ntw-c" cx="628" cy="108" r="1.6" />
+    <circle class="ntw-a" cx="1188" cy="120" r="1.9" />
+  </g>
+</svg>

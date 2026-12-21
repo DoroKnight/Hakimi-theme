@@ -1,0 +1,62 @@
+{
+  "id": "gemini-sakura-violet-light",
+  "label": "Gemini Sakura Violet",
+  "mode": "light",
+  "seeds": {
+    "background": "#FBF6FC",
+    "foreground": "#261D42",
+    "primary": "#734CC9",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#9E2A70",
+    "sidebar": "#F1E7F5",
+    "card": "#FFFFFFF2",
+    "homeGlow": "#E2B2F540",
+    "border": "#8A5CA829",
+    "cardBorder": "#8A5CA838",
+    "link": "#5F3EC0",
+    "success": "#16794F",
+    "warning": "#9A5F0A",
+    "error": "#BE2561",
+    "sidebarStrong": "#E7D9EE",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#8A5CA852",
+    "cardBorderStrong": "#8A5CA866"
+  },
+  "syntax": {
+    "comment": "#665A80",
+    "punctuation": "#544A70",
+    "property": "#5E38B8",
+    "deleted": "#B32056",
+    "inserted": "#15734B",
+    "tag": "#A8246D",
+    "constant": "#7B34B8",
+    "number": "#8C500A",
+    "string": "#176953",
+    "attrName": "#9E2A70",
+    "builtin": "#3C4DB5",
+    "operator": "#6C40B8",
+    "variable": "#261D42",
+    "attrValue": "#176953",
+    "keyword": "#7E2CA8",
+    "function": "#4A3BB8",
+    "className": "#9A2876",
+    "regex": "#8E3B10"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/sakura-light-home.webp",
+      "rendering": "auto",
+      "opacity": 0.95
+    },
+    "chat": {
+      "src": "assets/sakura-light-home.webp",
+      "rendering": "auto",
+      "opacity": 0.62
+    },
+    "chatColumn": {
+      "src": "assets/sakura-light-column.svg",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

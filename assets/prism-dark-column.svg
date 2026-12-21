@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" preserveAspectRatio="none">
+  <defs>
+    <style>
+      @keyframes edgeBreath {
+        0%, 100% { opacity: 0.72; }
+        50% { opacity: 1; }
+      }
+      .edge-line { animation: edgeBreath 16s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; }
+      }
+    </style>
+    <linearGradient id="veilGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#12152E" stop-opacity="0" />
+      <stop offset="4%" stop-color="#12152E" stop-opacity="0.52" />
+      <stop offset="9%" stop-color="#12152E" stop-opacity="0.76" />
+      <stop offset="91%" stop-color="#12152E" stop-opacity="0.76" />
+      <stop offset="96%" stop-color="#12152E" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="#12152E" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="hairline" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A5A8FF" stop-opacity="0" />
+      <stop offset="18%" stop-color="#A5A8FF" stop-opacity="0.16" />
+      <stop offset="82%" stop-color="#A5A8FF" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#A5A8FF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="900" fill="url(#veilGrad)" />
+  <g class="edge-line">
+    <line x1="24" y1="0" x2="24" y2="900" stroke="url(#hairline)" stroke-width="1" />
+    <line x1="1176" y1="0" x2="1176" y2="900" stroke="url(#hairline)" stroke-width="1" />
+  </g>
+</svg>

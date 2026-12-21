@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <style>
+      @keyframes auroraDriftA {
+        0%, 100% { transform: translate(0px, 0px) scale(1); opacity: 0.72; }
+        50% { transform: translate(38px, 18px) scale(1.06); opacity: 0.92; }
+      }
+      @keyframes auroraDriftB {
+        0%, 100% { transform: translate(0px, 0px) scale(1.02); opacity: 0.62; }
+        50% { transform: translate(-42px, 14px) scale(0.97); opacity: 0.85; }
+      }
+      @keyframes floatSlow {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-10px) rotate(5deg); }
+      }
+      @keyframes floatRev {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(8px) rotate(-6deg); }
+      }
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.35; transform: scale(0.92); }
+        50% { opacity: 0.95; transform: scale(1.08); }
+      }
+      @keyframes ringSpin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      @keyframes moteRise {
+        0%, 100% { transform: translate(0px, 0px); opacity: 0.25; }
+        50% { transform: translate(12px, -24px); opacity: 0.82; }
+      }
+      .aurora-a { animation: auroraDriftA 18s ease-in-out infinite; transform-origin: 480px 180px; }
+      .aurora-b { animation: auroraDriftB 21s ease-in-out infinite; transform-origin: 1140px 210px; }
+      .star-float-a { animation: floatSlow 9s ease-in-out infinite; }
+      .star-float-b { animation: floatRev 11s ease-in-out infinite; }
+      .tw-a { animation: twinkle 7s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .tw-b { animation: twinkle 9.5s ease-in-out -3s infinite; transform-box: fill-box; transform-origin: center; }
+      .tw-c { animation: twinkle 12s ease-in-out -6s infinite; transform-box: fill-box; transform-origin: center; }
+      .ring-slow { animation: ringSpin 22s linear infinite; transform-origin: 800px 260px; opacity: 0.42; }
+      .mote-a { animation: moteRise 10s ease-in-out infinite; }
+      .mote-b { animation: moteRise 13s ease-in-out -4s infinite; }
+      .mote-c { animation: moteRise 15s ease-in-out -8s infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; }
+      }
+    </style>
+    <linearGradient id="skyBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8F2FF" />
+      <stop offset="50%" stop-color="#F4F8FF" />
+      <stop offset="100%" stop-color="#F9F6FF" />
+    </linearGradient>
+    <radialGradient id="veilBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9AC8FF" stop-opacity="0.52" />
+      <stop offset="55%" stop-color="#C8DCFF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#F4F8FF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="veilLavender" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D2B6FF" stop-opacity="0.42" />
+      <stop offset="55%" stop-color="#F2C8F6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#F9F6FF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="veilCenter" cx="50%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.78" />
+      <stop offset="60%" stop-color="#EDF4FF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#F4F8FF" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="gemStar" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#7DD3FC" />
+      <stop offset="52%" stop-color="#818CF8" />
+      <stop offset="100%" stop-color="#D896FF" />
+    </linearGradient>
+    <linearGradient id="gemStarSoft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5E3FF" />
+      <stop offset="100%" stop-color="#E9B8FF" />
+    </linearGradient>
+    <linearGradient id="arcStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.06" />
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#D896FF" stop-opacity="0.08" />
+    </linearGradient>
+    <linearGradient id="goldArc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DFC486" stop-opacity="0.08" />
+      <stop offset="50%" stop-color="#DFC486" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.1" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#skyBase)" />
+
+  <g class="aurora-a">
+    <ellipse cx="430" cy="175" rx="520" ry="270" fill="url(#veilBlue)" />
+  </g>
+  <g class="aurora-b">
+    <ellipse cx="1180" cy="210" rx="510" ry="260" fill="url(#veilLavender)" />
+  </g>
+  <ellipse cx="800" cy="220" rx="680" ry="300" fill="url(#veilCenter)" />
+
+  <g fill="none">
+    <ellipse cx="800" cy="275" rx="460" ry="155" stroke="url(#arcStroke)" stroke-width="1.4" transform="rotate(-8 800 275)" />
+    <ellipse cx="800" cy="275" rx="590" ry="205" stroke="url(#goldArc)" stroke-width="1.1" stroke-dasharray="6 10" transform="rotate(6 800 275)" />
+    <g class="ring-slow">
+      <circle cx="800" cy="260" r="245" stroke="url(#arcStroke)" stroke-width="1" stroke-dasharray="2 14" />
+    </g>
+  </g>
+
+  <g class="star-float-a" style="transform-origin: 250px 185px;">
+    <g class="tw-a">
+      <path d="M250 146 C253 169 266 182 289 185 C266 188 253 201 250 224 C247 201 234 188 211 185 C234 182 247 169 250 146 Z" fill="url(#gemStar)" opacity="0.72" />
+      <path d="M250 162 C251.5 174 259 182 271 185 C259 188 251.5 196 250 208 C248.5 196 241 188 229 185 C241 182 248.5 174 250 162 Z" fill="#FFFFFF" opacity="0.58" />
+    </g>
+  </g>
+
+  <g class="star-float-b" style="transform-origin: 1345px 175px;">
+    <g class="tw-b">
+      <path d="M1345 130 C1349 156 1364 171 1390 175 C1364 179 1349 194 1345 220 C1341 194 1326 179 1300 175 C1326 171 1341 156 1345 130 Z" fill="url(#gemStar)" opacity="0.78" />
+      <path d="M1345 150 C1347 164 1356 172 1370 175 C1356 178 1347 186 1345 200 C1343 186 1334 178 1320 175 C1334 172 1343 164 1345 150 Z" fill="#FFFFFF" opacity="0.62" />
+    </g>
+  </g>
+
+  <g class="star-float-a" style="transform-origin: 1120px 330px;">
+    <g class="tw-c">
+      <path d="M1120 306 C1122 320 1130 328 1144 330 C1130 332 1122 340 1120 354 C1118 340 1110 332 1096 330 C1110 328 1118 320 1120 306 Z" fill="url(#gemStarSoft)" opacity="0.75" />
+    </g>
+  </g>
+
+  <g class="tw-b">
+    <path d="M475 340 C476.5 352 483 358 495 360 C483 362 476.5 368 475 380 C473.5 368 467 362 455 360 C467 358 473.5 352 475 340 Z" fill="#818CF8" opacity="0.48" />
+  </g>
+  <g class="tw-a">
+    <path d="M620 105 C621.2 114 627 119 636 121 C627 123 621.2 128 620 137 C618.8 128 613 123 604 121 C613 119 618.8 114 620 105 Z" fill="#7DD3FC" opacity="0.65" />
+  </g>
+  <g class="tw-c">
+    <path d="M975 96 C976.5 106 983 112 993 114 C983 116 976.5 122 975 132 C973.5 122 967 116 957 114 C967 112 973.5 106 975 96 Z" fill="#D896FF" opacity="0.62" />
+  </g>
+  <g class="tw-b">
+    <path d="M1260 398 C1261.2 406 1266 410 1274 412 C1266 414 1261.2 418 1260 426 C1258.8 418 1254 414 1246 412 C1254 410 1258.8 406 1260 398 Z" fill="#DFC486" opacity="0.72" />
+  </g>
+  <g class="tw-a">
+    <path d="M355 422 C356.2 430 361 434 369 436 C361 438 356.2 442 355 450 C353.8 442 349 438 341 436 C349 434 353.8 430 355 422 Z" fill="#7DD3FC" opacity="0.55" />
+  </g>
+
+  <g fill="#818CF8">
+    <circle class="mote-a" cx="180" cy="295" r="3" opacity="0.5" />
+    <circle class="mote-b" cx="315" cy="128" r="2.2" opacity="0.45" />
+    <circle class="mote-c" cx="560" cy="240" r="2.5" opacity="0.4" />
+    <circle class="mote-a" cx="720" cy="148" r="2" opacity="0.38" />
+    <circle class="mote-b" cx="890" cy="192" r="2.4" opacity="0.42" />
+    <circle class="mote-c" cx="1065" cy="136" r="2.6" opacity="0.48" />
+    <circle class="mote-a" cx="1225" cy="268" r="2.8" opacity="0.42" />
+    <circle class="mote-b" cx="1430" cy="310" r="3" opacity="0.48" />
+  </g>
+  <g fill="#DFC486">
+    <circle class="mote-c" cx="395" cy="226" r="2.2" opacity="0.6" />
+    <circle class="mote-a" cx="1185" cy="124" r="2.5" opacity="0.65" />
+    <circle class="mote-b" cx="825" cy="365" r="2.2" opacity="0.5" />
+  </g>
+</svg>

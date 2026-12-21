@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <style>
+      @keyframes calmTwinkle {
+        0%, 100% { opacity: 0.22; }
+        50% { opacity: 0.62; }
+      }
+      @keyframes cornerPulse {
+        0%, 100% { opacity: 0.62; }
+        50% { opacity: 0.88; }
+      }
+      .glow-a { animation: cornerPulse 18s ease-in-out infinite; }
+      .glow-b { animation: cornerPulse 22s ease-in-out -9s infinite; }
+      .st-a { animation: calmTwinkle 9s ease-in-out infinite; }
+      .st-b { animation: calmTwinkle 12s ease-in-out -4s infinite; }
+      .st-c { animation: calmTwinkle 15s ease-in-out -8s infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; }
+      }
+    </style>
+    <linearGradient id="chatBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEF5FF" />
+      <stop offset="55%" stop-color="#F6F9FF" />
+      <stop offset="100%" stop-color="#FAF6FF" />
+    </linearGradient>
+    <radialGradient id="topLeftGlow" cx="10%" cy="10%" r="48%">
+      <stop offset="0%" stop-color="#A8CEFF" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#F4F8FF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="bottomRightGlow" cx="92%" cy="92%" r="46%">
+      <stop offset="0%" stop-color="#DEC2FF" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#FAF6FF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#chatBase)" />
+  <rect class="glow-a" width="1600" height="900" fill="url(#topLeftGlow)" />
+  <rect class="glow-b" width="1600" height="900" fill="url(#bottomRightGlow)" />
+
+  <g class="st-a" fill="#7DD3FC">
+    <path d="M124 118 C125.6 128 131 133 141 135 C131 137 125.6 142 124 152 C122.4 142 117 137 107 135 C117 133 122.4 128 124 118 Z" />
+    <circle cx="92" cy="760" r="2.2" />
+  </g>
+  <g class="st-b" fill="#A5B4FC">
+    <path d="M1488 156 C1489.6 167 1495 173 1506 175 C1495 177 1489.6 183 1488 194 C1486.4 183 1481 177 1470 175 C1481 173 1486.4 167 1488 156 Z" />
+    <circle cx="1445" cy="788" r="2.6" />
+    <circle cx="182" cy="480" r="1.8" />
+  </g>
+  <g class="st-c" fill="#E0A6FA">
+    <path d="M1462 708 C1463.8 720 1470 726 1482 728 C1470 730 1463.8 736 1462 748 C1460.2 736 1454 730 1442 728 C1454 726 1460.2 720 1462 708 Z" />
+    <circle cx="1528" cy="410" r="2" />
+  </g>
+</svg>

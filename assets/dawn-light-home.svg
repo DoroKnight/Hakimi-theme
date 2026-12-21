@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <style>
+      @keyframes dawnRayA {
+        0%, 100% { transform: translate(0px, 0px) scale(1); opacity: 0.72; }
+        50% { transform: translate(34px, 14px) scale(1.06); opacity: 0.9; }
+      }
+      @keyframes dawnRayB {
+        0%, 100% { transform: translate(0px, 0px) scale(1.02); opacity: 0.6; }
+        50% { transform: translate(-36px, 16px) scale(0.96); opacity: 0.84; }
+      }
+      @keyframes dawnFloat {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-9px) rotate(5deg); }
+      }
+      @keyframes dawnTwinkle {
+        0%, 100% { opacity: 0.36; transform: scale(0.92); }
+        50% { opacity: 0.94; transform: scale(1.08); }
+      }
+      @keyframes dawnMote {
+        0%, 100% { transform: translate(0px, 0px); opacity: 0.25; }
+        50% { transform: translate(10px, -22px); opacity: 0.82; }
+      }
+      .da-a { animation: dawnRayA 20s ease-in-out infinite; transform-origin: 480px 180px; }
+      .da-b { animation: dawnRayB 22s ease-in-out infinite; transform-origin: 1140px 210px; }
+      .df-a { animation: dawnFloat 10s ease-in-out infinite; }
+      .df-b { animation: dawnFloat 12.5s ease-in-out -4s infinite; }
+      .dtw-a { animation: dawnTwinkle 7.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .dtw-b { animation: dawnTwinkle 10.5s ease-in-out -3s infinite; transform-box: fill-box; transform-origin: center; }
+      .dtw-c { animation: dawnTwinkle 13s ease-in-out -6s infinite; transform-box: fill-box; transform-origin: center; }
+      .dm-a { animation: dawnMote 11s ease-in-out infinite; }
+      .dm-b { animation: dawnMote 14s ease-in-out -5s infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; }
+      }
+    </style>
+    <linearGradient id="dawnBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDF4E4" />
+      <stop offset="52%" stop-color="#FCF9F2" />
+      <stop offset="100%" stop-color="#F3F6FF" />
+    </linearGradient>
+    <radialGradient id="dawnGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F7D794" stop-opacity="0.48" />
+      <stop offset="60%" stop-color="#FDE9BC" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#FCF9F2" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="dawnSky" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A8CBFF" stop-opacity="0.4" />
+      <stop offset="60%" stop-color="#D4E4FF" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#F3F6FF" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="dawnStarGold" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#F6CE6B" />
+      <stop offset="55%" stop-color="#DFB054" />
+      <stop offset="100%" stop-color="#7DD3FC" />
+    </linearGradient>
+    <linearGradient id="dawnArc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DFC486" stop-opacity="0.08" />
+      <stop offset="50%" stop-color="#DFB054" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#7FA8FF" stop-opacity="0.12" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#dawnBase)" />
+  <g class="da-a">
+    <ellipse cx="440" cy="175" rx="540" ry="270" fill="url(#dawnGold)" />
+  </g>
+  <g class="da-b">
+    <ellipse cx="1180" cy="200" rx="520" ry="260" fill="url(#dawnSky)" />
+  </g>
+
+  <g fill="none">
+    <ellipse cx="800" cy="272" rx="475" ry="158" stroke="url(#dawnArc)" stroke-width="1.3" transform="rotate(-7 800 272)" />
+    <ellipse cx="800" cy="272" rx="595" ry="205" stroke="url(#dawnArc)" stroke-width="1" stroke-dasharray="6 11" transform="rotate(6 800 272)" />
+  </g>
+
+  <g class="df-a" style="transform-origin: 255px 180px;">
+    <g class="dtw-a">
+      <path d="M255 139 C258.5 163 272 176.5 296 180 C272 183.5 258.5 197 255 221 C251.5 197 238 183.5 214 180 C238 176.5 251.5 163 255 139 Z" fill="url(#dawnStarGold)" opacity="0.76" />
+      <path d="M255 157 C256.8 169 264 177 278 180 C264 183 256.8 191 255 203 C253.2 191 246 183 232 180 C246 177 253.2 169 255 157 Z" fill="#FFFFFF" opacity="0.62" />
+    </g>
+  </g>
+
+  <g class="df-b" style="transform-origin: 1345px 180px;">
+    <g class="dtw-b">
+      <path d="M1345 140 C1348.5 163 1362 176.5 1385 180 C1362 183.5 1348.5 197 1345 220 C1341.5 197 1328 183.5 1305 180 C1328 176.5 1341.5 163 1345 140 Z" fill="url(#dawnStarGold)" opacity="0.74" />
+      <path d="M1345 158 C1346.8 170 1354 177 1368 180 C1354 183 1346.8 190 1345 202 C1343.2 190 1336 183 1322 180 C1336 177 1343.2 170 1345 158 Z" fill="#FFFFFF" opacity="0.6" />
+    </g>
+  </g>
+
+  <g class="dtw-c">
+    <path d="M980 105 C981.5 115 988 121 998 123 C988 125 981.5 131 980 141 C978.5 131 972 125 962 123 C972 121 978.5 115 980 105 Z" fill="#7FA8FF" opacity="0.62" />
+  </g>
+  <g class="dtw-a">
+    <path d="M490 342 C491.6 352 498 358 508 360 C498 362 491.6 368 490 378 C488.4 368 482 362 472 360 C482 358 488.4 352 490 342 Z" fill="#DFB054" opacity="0.68" />
+  </g>
+  <g class="dtw-b">
+    <path d="M1160 336 C1161.6 346 1168 352 1178 354 C1168 356 1161.6 362 1160 372 C1158.4 362 1152 356 1142 354 C1152 352 1158.4 346 1160 336 Z" fill="#7DD3FC" opacity="0.6" />
+  </g>
+
+  <g fill="#DFB054">
+    <circle class="dm-a" cx="205" cy="298" r="2.8" opacity="0.54" />
+    <circle class="dm-b" cx="635" cy="142" r="2.4" opacity="0.5" />
+    <circle class="dm-a" cx="1220" cy="126" r="2.6" opacity="0.56" />
+  </g>
+  <g fill="#7FA8FF">
+    <circle class="dm-b" cx="385" cy="232" r="2.2" opacity="0.46" />
+    <circle class="dm-a" cx="920" cy="186" r="2.4" opacity="0.44" />
+    <circle class="dm-b" cx="1425" cy="316" r="2.8" opacity="0.48" />
+  </g>
+</svg>
