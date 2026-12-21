@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated verification and framing preview generator for Gemini Starlight Theme."""
+"""Automated verification and polished UI showcase preview generator for Gemini Starlight Theme."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import argparse
 import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List, Sequence, Tuple
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -20,18 +20,121 @@ MAX_SVG_BYTES = 512 * 1024
 MAX_RASTER_BYTES = 4 * 1024 * 1024
 MAX_THEME_BYTES = 64 * 1024
 
-VIEWPORTS = [
-    ("1920x1080 (16:9)", 1920, 1080),
-    ("2560x1440 (16:9)", 2560, 1440),
-    ("2560x1600 (16:10)", 2560, 1600),
-    ("1366x768 (16:9)", 1366, 768),
-    ("1280x860 (Window)", 1280, 860),
-    ("960x1040 (Split)", 960, 1040),
-]
-
 # Antigravity official Home vertical fade mask stops:
 # 100% at 0-12%, 60% at 35%, 25% at 55%, 7% at 72%, 0% at 85-100%
 MASK_STOPS = [(0.00, 1.00), (0.12, 1.00), (0.35, 0.60), (0.55, 0.25), (0.72, 0.07), (0.85, 0.00), (1.00, 0.00)]
+
+CANVAS_W = 1600
+CANVAS_H = 900
+BAR_H = 42
+SIDEBAR_W = 248
+
+CONVERSATION_ITEMS = [
+    "动态壁纸帧率与大小优化",
+    "羽化阅读栏对比度调优",
+    "Antigravity 主题配色规范",
+    "GitHub 仓库发布整理",
+]
+
+
+def load_font(candidates: Sequence[str], size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    for name in candidates:
+        try:
+            return ImageFont.truetype(name, size)
+        except Exception:
+            continue
+    return ImageFont.load_default()
+
+
+def get_ui_fonts() -> Dict[str, ImageFont.FreeTypeFont | ImageFont.ImageFont]:
+    reg_candidates = ("msyh.ttc", "simhei.ttf", "segoeui.ttf", "arial.ttf")
+    bold_candidates = ("msyhbd.ttc", "msyh.ttc", "segoeuib.ttf", "arial.ttf")
+    mono_candidates = ("consola.ttf", "cour.ttf", "arial.ttf")
+    return {
+        "title": load_font(bold_candidates, 14),
+        "ui_lg": load_font(reg_candidates, 17),
+        "ui_lg_bold": load_font(bold_candidates, 22),
+        "ui_md": load_font(reg_candidates, 15),
+        "ui_md_bold": load_font(bold_candidates, 15),
+        "ui_sm": load_font(reg_candidates, 13),
+        "ui_sm_bold": load_font(bold_candidates, 13),
+        "ui_xs": load_font(reg_candidates, 12),
+        "code": load_font(mono_candidates, 14),
+    }
+
+
+def draw_centered_text(
+    draw: ImageDraw.ImageDraw,
+    box: Tuple[int, int, int, int],
+    text: str,
+    font: ImageFont.FreeTypeFont | ImageFont.ImageFont,
+    fill: Tuple[int, int, int, int],
+) -> None:
+    x0, y0, x1, y1 = box
+    bb = draw.textbbox((0, 0), text, font=font)
+    tw = bb[2] - bb[0]
+    th = bb[3] - bb[1]
+    tx = x0 + (x1 - x0 - tw) / 2.0 - bb[0]
+    ty = y0 + (y1 - y0 - th) / 2.0 - bb[1]
+    draw.text((tx, ty), text, fill=fill, font=font)
+
+
+def draw_vcentered_text(
+    draw: ImageDraw.ImageDraw,
+    x: int,
+    y0: int,
+    y1: int,
+    text: str,
+    font: ImageFont.FreeTypeFont | ImageFont.ImageFont,
+    fill: Tuple[int, int, int, int],
+) -> None:
+    bb = draw.textbbox((0, 0), text, font=font)
+    th = bb[3] - bb[1]
+    ty = y0 + (y1 - y0 - th) / 2.0 - bb[1]
+    draw.text((x, ty), text, fill=fill, font=font)
+
+
+def draw_window_controls(draw: ImageDraw.ImageDraw, vw: int, bar_h: int, fg_rgb: Tuple[int, int, int]) -> None:
+    stroke = (*fg_rgb, 175)
+    cy = bar_h // 2
+    # Minimize
+    mx = vw - 118
+    draw.line([(mx, cy), (mx + 12, cy)], fill=stroke, width=2)
+    # Maximize
+    rx = vw - 76
+    draw.rectangle([rx, cy - 5, rx + 10, cy + 5], outline=stroke, width=1)
+    # Close
+    cx = vw - 36
+    draw.line([(cx, cy - 5), (cx + 10, cy + 5)], fill=stroke, width=2)
+    draw.line([(cx, cy + 5), (cx + 10, cy - 5)], fill=stroke, width=2)
+
+
+def draw_plus_icon(
+    draw: ImageDraw.ImageDraw,
+    cx: int,
+    cy: int,
+    half: int,
+    color: Tuple[int, int, int, int],
+) -> None:
+    draw.line([(cx - half, cy), (cx + half, cy)], fill=color, width=2)
+    draw.line([(cx, cy - half), (cx, cy + half)], fill=color, width=2)
+
+
+def draw_send_button(
+    draw: ImageDraw.ImageDraw,
+    cx: int,
+    cy: int,
+    radius: int,
+    prim_rgb: Tuple[int, int, int],
+    pfg_rgb: Tuple[int, int, int],
+) -> None:
+    draw.ellipse([cx - radius, cy - radius, cx + radius, cy + radius], fill=(*prim_rgb, 255))
+    arrow_color = (*pfg_rgb, 255)
+    stem_top = cy - 7
+    stem_bot = cy + 7
+    draw.line([(cx, stem_top), (cx, stem_bot)], fill=arrow_color, width=2)
+    draw.line([(cx - 5, stem_top + 5), (cx, stem_top)], fill=arrow_color, width=2)
+    draw.line([(cx + 5, stem_top + 5), (cx, stem_top)], fill=arrow_color, width=2)
 
 
 def parse_hex(h: str) -> Tuple[int, int, int, float]:
@@ -89,113 +192,208 @@ def object_cover(img: Image.Image, target_w: int, target_h: int) -> np.ndarray:
     return np.array(cropped, dtype=np.float32)
 
 
-def render_home_simulation(wp_path: Path, bg_hex: str, card_hex: str, fg_hex: str, opacity: float, out_path: Path) -> None:
+def draw_app_chrome(
+    draw: ImageDraw.ImageDraw,
+    fonts: Dict[str, ImageFont.FreeTypeFont | ImageFont.ImageFont],
+    label: str,
+    mode: str,
+    seeds: Dict[str, str],
+    active_idx: int = 0,
+) -> None:
+    mode_title = "Light" if mode.lower() == "light" else "Dark"
+    bg_rgba = parse_hex(seeds["background"])
+    sb_rgba = parse_hex(seeds.get("sidebar", seeds["background"]))
+    border_rgba = parse_hex(seeds.get("border", "#80808030"))
+    fg_rgb = parse_hex(seeds["foreground"])[:3]
+    prim_rgb = parse_hex(seeds["primary"])[:3]
+    pfg_rgb = parse_hex(seeds["primaryForeground"])[:3]
+    bd_line = (*border_rgba[:3], int(round(min(1.0, max(0.18, border_rgba[3] * 1.4)) * 255)))
+
+    # Top bar & left sidebar surfaces
+    draw.rectangle([0, 0, CANVAS_W, BAR_H], fill=(*sb_rgba[:3], 255))
+    draw.rectangle([0, BAR_H, SIDEBAR_W, CANVAS_H], fill=(*sb_rgba[:3], 255))
+    draw.line([(0, BAR_H - 1), (CANVAS_W, BAR_H - 1)], fill=bd_line, width=1)
+    draw.line([(SIDEBAR_W - 1, BAR_H), (SIDEBAR_W - 1, CANVAS_H)], fill=bd_line, width=1)
+
+    # Top bar title & small theme dot
+    draw.ellipse([18, BAR_H // 2 - 5, 28, BAR_H // 2 + 5], fill=(*prim_rgb, 255))
+    draw_vcentered_text(
+        draw,
+        38,
+        0,
+        BAR_H,
+        f"Antigravity  ·  {label} ({mode_title})",
+        fonts["title"],
+        (*fg_rgb, 235),
+    )
+    draw_window_controls(draw, CANVAS_W, BAR_H, fg_rgb)
+
+    # Sidebar workspace title
+    draw_vcentered_text(draw, 20, BAR_H + 18, BAR_H + 44, "Hakimi-theme", fonts["ui_md_bold"], (*fg_rgb, 230))
+    draw.text((20, BAR_H + 46), "Gemini Starlight Theme", fill=(*fg_rgb, 130), font=fonts["ui_xs"])
+
+    # + 新建对话 button
+    btn_box = (16, BAR_H + 78, SIDEBAR_W - 16, BAR_H + 116)
+    draw.rounded_rectangle(btn_box, radius=10, fill=(*prim_rgb, 255))
+    btn_text = "新建对话"
+    bb = draw.textbbox((0, 0), btn_text, font=fonts["ui_sm_bold"])
+    tw = bb[2] - bb[0]
+    total_w = 10 + 8 + tw
+    sx = btn_box[0] + (btn_box[2] - btn_box[0] - total_w) // 2
+    bcy = (btn_box[1] + btn_box[3]) // 2
+    draw_plus_icon(draw, sx + 5, bcy, 5, (*pfg_rgb, 255))
+    draw_vcentered_text(draw, sx + 18, btn_box[1], btn_box[3], btn_text, fonts["ui_sm_bold"], (*pfg_rgb, 255))
+
+    # Recent conversations list
+    draw.text((20, BAR_H + 140), "最近对话", fill=(*fg_rgb, 135), font=fonts["ui_xs"])
+    item_y = BAR_H + 166
+    for idx, title in enumerate(CONVERSATION_ITEMS):
+        iy0, iy1 = item_y, item_y + 38
+        if idx == active_idx:
+            draw.rounded_rectangle([12, iy0, SIDEBAR_W - 12, iy1], radius=8, fill=(*prim_rgb, 34))
+            draw.rounded_rectangle([12, iy0 + 10, 15, iy1 - 10], radius=2, fill=(*prim_rgb, 235))
+            t_color = (*fg_rgb, 240)
+            t_font = fonts["ui_sm_bold"]
+        else:
+            t_color = (*fg_rgb, 175)
+            t_font = fonts["ui_sm"]
+        draw_vcentered_text(draw, 24, iy0, iy1, title, t_font, t_color)
+        item_y += 44
+
+    # Bottom palette swatch strip & mode badge
+    strip_y0 = CANVAS_H - 74
+    draw.line([(16, strip_y0 - 12), (SIDEBAR_W - 16, strip_y0 - 12)], fill=bd_line, width=1)
+    draw.text((20, strip_y0), "主题色板", fill=(*fg_rgb, 135), font=fonts["ui_xs"])
+    swatch_keys = ("background", "sidebar", "primary", "codeForeground", "link")
+    sx = 20
+    sy = strip_y0 + 26
+    for key in swatch_keys:
+        col = parse_hex(seeds.get(key, seeds["background"]))[:3]
+        draw.ellipse([sx, sy, sx + 18, sy + 18], fill=(*col, 255), outline=(*fg_rgb, 70), width=1)
+        sx += 26
+    # Mode badge on right
+    badge_box = (SIDEBAR_W - 68, sy - 2, SIDEBAR_W - 18, sy + 20)
+    draw.rounded_rectangle(badge_box, radius=10, fill=(*bg_rgba[:3], 235), outline=bd_line, width=1)
+    draw_centered_text(draw, badge_box, mode_title, fonts["ui_xs"], (*fg_rgb, 210))
+
+
+def render_home_simulation(
+    wp_path: Path,
+    label: str,
+    mode: str,
+    seeds: Dict[str, str],
+    opacity: float,
+    out_path: Path,
+) -> None:
     PREVIEWS_DIR.mkdir(parents=True, exist_ok=True)
+    fonts = get_ui_fonts()
+    pane_w = CANVAS_W - SIDEBAR_W
+    pane_h = CANVAS_H - BAR_H
+
     im = Image.open(wp_path)
     im.seek(0)
     wp = im.convert("RGB")
+    covered = object_cover(wp, pane_w, pane_h)
 
-    bg_rgb = np.array(parse_hex(bg_hex)[:3], dtype=np.float32)
-    card_rgba = parse_hex(card_hex)
-    fg_rgb = parse_hex(fg_hex)[:3]
+    bg_rgb = np.array(parse_hex(seeds["background"])[:3], dtype=np.float32)
+    mask = make_vertical_mask(pane_h) * float(opacity)
+    comp = covered * mask + bg_rgb[None, None, :] * (1.0 - mask)
 
-    cell_w, cell_h = 560, 340
-    cols, rows = 3, 2
-    pad, header = 18, 34
-    sheet = Image.new("RGB", (cols * cell_w + (cols + 1) * pad, rows * (cell_h + header) + (rows + 1) * pad + 36), (22, 26, 40))
-    draw = ImageDraw.Draw(sheet)
-    try:
-        font = ImageFont.truetype("arial.ttf", 16)
-        font_sm = ImageFont.truetype("arial.ttf", 13)
-    except Exception:
-        font = ImageFont.load_default()
-        font_sm = font
+    canvas = Image.new("RGB", (CANVAS_W, CANVAS_H), parse_hex(seeds["background"])[:3])
+    pane = Image.fromarray(np.clip(comp, 0, 255).astype(np.uint8), mode="RGB")
+    canvas.paste(pane, (SIDEBAR_W, BAR_H))
 
-    draw.text((pad, 10), f"Simulated Antigravity Home Framing  |  {wp_path.name}  (object-cover + official fade mask)", fill=(235, 240, 255), font=font)
+    draw = ImageDraw.Draw(canvas, "RGBA")
+    draw_app_chrome(draw, fonts, label, mode, seeds, active_idx=0)
 
-    for idx, (label, vw, vh) in enumerate(VIEWPORTS):
-        r, c = divmod(idx, cols)
-        ox = pad + c * (cell_w + pad)
-        oy = 36 + pad + r * (cell_h + header + pad)
+    card_rgba = parse_hex(seeds.get("card", seeds["background"]))
+    cb_rgba = parse_hex(seeds.get("cardBorder", seeds.get("border", "#80808030")))
+    fg_rgb = parse_hex(seeds["foreground"])[:3]
+    prim_rgb = parse_hex(seeds["primary"])[:3]
+    pfg_rgb = parse_hex(seeds["primaryForeground"])[:3]
+    card_fill = (*card_rgba[:3], int(round(min(0.95, max(0.84, card_rgba[3])) * 255)))
+    cb_outline = (*cb_rgba[:3], int(round(min(1.0, max(0.22, cb_rgba[3] * 1.4)) * 255)))
 
-        s = min(cell_w / vw, cell_h / vh)
-        pw, ph = int(round(vw * s)), int(round(vh * s))
-        px = ox + (cell_w - pw) // 2
-        py = oy + header + (cell_h - ph) // 2
+    mode_title = "Light" if mode.lower() == "light" else "Dark"
+    cx = SIDEBAR_W + int(pane_w * 0.43)
 
-        covered = object_cover(wp, pw, ph)
-        mask = make_vertical_mask(ph) * float(opacity)
-        comp = covered * mask + bg_rgb[None, None, :] * (1.0 - mask)
-        tile = Image.fromarray(np.clip(comp, 0, 255).astype(np.uint8), mode="RGB")
+    # Frosted greeting pill above composer
+    greeting_text = f"你好，欢迎使用 {label}"
+    g_bb = draw.textbbox((0, 0), greeting_text, font=fonts["ui_lg_bold"])
+    g_w = max(320, (g_bb[2] - g_bb[0]) + 56)
+    g_h = 52
+    g_y = BAR_H + int(pane_h * 0.56)
+    g_box = (cx - g_w // 2, g_y, cx + g_w // 2, g_y + g_h)
+    draw.rounded_rectangle(g_box, radius=g_h // 2, fill=card_fill, outline=cb_outline, width=1)
+    draw_centered_text(draw, g_box, greeting_text, fonts["ui_lg_bold"], (*fg_rgb, 240))
 
-        td = ImageDraw.Draw(tile, "RGBA")
-        if vw >= 1100:
-            sb_w = int(round(pw * 0.14))
-            td.rectangle([0, 0, sb_w, ph], fill=(*tuple(int(v) for v in bg_rgb), 155))
-            td.line([(sb_w, 0), (sb_w, ph)], fill=(120, 130, 170, 90), width=1)
-        cx = int(round(pw * (0.57 if vw >= 1100 else 0.5)))
-        gy = int(round(ph * 0.48))
-        gw, gh = int(round(pw * 0.28)), max(18, int(round(ph * 0.08)))
-        td.rounded_rectangle([cx - gw // 2, gy - gh // 2, cx + gw // 2, gy + gh // 2], radius=gh // 2, fill=(*card_rgba[:3], 185), outline=(120, 135, 200, 110))
-        comp_w, comp_h = int(round(pw * 0.48)), max(34, int(round(ph * 0.16)))
-        comp_y = gy + gh // 2 + max(8, int(round(ph * 0.04)))
-        td.rounded_rectangle([cx - comp_w // 2, comp_y, cx + comp_w // 2, comp_y + comp_h], radius=10, fill=(*card_rgba[:3], 235), outline=(110, 125, 205, 130))
-        td.text((cx - gw // 2 + 10, gy - 6), "Greeting", fill=(*fg_rgb, 210), font=font_sm)
-        td.text((cx - comp_w // 2 + 12, comp_y + 8), "Composer...", fill=(*fg_rgb, 150), font=font_sm)
+    # Clean centered composer card
+    comp_w = 620
+    comp_h = 112
+    comp_y = g_y + g_h + 20
+    comp_box = (cx - comp_w // 2, comp_y, cx + comp_w // 2, comp_y + comp_h)
+    draw.rounded_rectangle(comp_box, radius=18, fill=card_fill, outline=cb_outline, width=1)
+    draw.text((comp_box[0] + 24, comp_box[1] + 22), "输入你的问题，@ 引用文件，/ 调用命令", fill=(*fg_rgb, 145), font=fonts["ui_md"])
 
-        draw.text((ox + 2, oy + 8), f"{label}", fill=(205, 215, 245), font=font_sm)
-        draw.rectangle([px - 1, py - 1, px + pw, py + ph], outline=(95, 110, 165), width=1)
-        sheet.paste(tile, (px, py))
+    # Bottom-left preset pill inside composer
+    tag_text = f"{label} · {mode_title}"
+    t_bb = draw.textbbox((0, 0), tag_text, font=fonts["ui_xs"])
+    tag_w = (t_bb[2] - t_bb[0]) + 26
+    tag_box = (comp_box[0] + 20, comp_box[3] - 42, comp_box[0] + 20 + tag_w, comp_box[3] - 16)
+    draw.rounded_rectangle(tag_box, radius=13, fill=(*prim_rgb, 32), outline=(*prim_rgb, 90), width=1)
+    draw_centered_text(draw, tag_box, tag_text, fonts["ui_xs"], (*fg_rgb, 220))
 
-    sheet.save(out_path, format="PNG")
+    # Bottom-right circular vector send button
+    draw_send_button(draw, comp_box[2] - 32, comp_box[3] - 30, 17, prim_rgb, pfg_rgb)
+
+    canvas.save(out_path, format="PNG")
 
 
 def render_chat_simulation(
     wp_path: Path,
-    bg_hex: str,
-    sidebar_hex: str,
-    border_hex: str,
-    card_hex: str,
-    fg_hex: str,
-    primary_hex: str,
+    label: str,
+    mode: str,
+    seeds: Dict[str, str],
     syntax: Dict[str, str],
     chat_opacity: float,
     col_opacity: float,
     out_path: Path,
     save_image: bool = True,
 ) -> float:
-    """Compute worst-case WCAG reading-column contrast and optionally render 1600x960 Chat preview."""
-    vw, vh, bar_h = 1600, 960, 44
-    pane_h = vh - bar_h
+    """Compute worst-case WCAG reading-column contrast and optionally render 1600x900 Chat showcase."""
+    pane_w = CANVAS_W - SIDEBAR_W
+    pane_h = CANVAS_H - BAR_H
+
     im = Image.open(wp_path)
     im.seek(0)
     wp = im.convert("RGB")
-    covered = object_cover(wp, vw, pane_h)
+    covered = object_cover(wp, pane_w, pane_h)
 
-    bg_rgb = np.array(parse_hex(bg_hex)[:3], dtype=np.float32)
-    sb_rgb = tuple(parse_hex(sidebar_hex)[:3])
-    border_rgba = parse_hex(border_hex)
-    card_rgba = parse_hex(card_hex)
-    fg_rgba = parse_hex(fg_hex)
+    bg_rgb = np.array(parse_hex(seeds["background"])[:3], dtype=np.float32)
+    fg_rgba = parse_hex(seeds["foreground"])
     fg_rgb = fg_rgba[:3]
-    prim_rgb = parse_hex(primary_hex)[:3]
+    prim_rgb = parse_hex(seeds["primary"])[:3]
+    pfg_rgb = parse_hex(seeds["primaryForeground"])[:3]
+    card_rgba = parse_hex(seeds.get("card", seeds["background"]))
+    cb_rgba = parse_hex(seeds.get("cardBorder", seeds.get("border", "#80808030")))
 
     # Layer 1: background + chat wallpaper at chat_opacity
     comp = covered * float(chat_opacity) + bg_rgb[None, None, :] * (1.0 - float(chat_opacity))
 
-    # Layer 2: feathered chatColumn veil matching SVG gradient stops (0->0.55->0.78->0.78->0.55->0)
-    col_x0, col_x1 = int(vw * 0.22), int(vw * 0.78)
-    col_w = col_x1 - col_x0
+    # Layer 2: feathered chatColumn veil anchored to reading column inside main pane
+    rel_col_x0 = int(pane_w * 0.10)
+    rel_col_x1 = int(pane_w * 0.74)
+    col_w = rel_col_x1 - rel_col_x0
     u = np.linspace(0.0, 1.0, col_w, dtype=np.float32)
     veil_profile = np.interp(u, [0.00, 0.04, 0.09, 0.91, 0.96, 1.00], [0.00, 0.55, 0.78, 0.78, 0.55, 0.00])
-    veil_alpha = np.zeros((pane_h, vw, 1), dtype=np.float32)
-    veil_alpha[:, col_x0:col_x1, 0] = (veil_profile * float(col_opacity))[None, :]
+    veil_alpha = np.zeros((pane_h, pane_w, 1), dtype=np.float32)
+    veil_alpha[:, rel_col_x0:rel_col_x1, 0] = (veil_profile * float(col_opacity))[None, :]
     comp = comp * (1.0 - veil_alpha) + bg_rgb[None, None, :] * veil_alpha
 
-    # Compute worst-case foreground contrast across the actual text reading column (inner 9%..91% of column)
-    tx0 = col_x0 + int(col_w * 0.09)
-    tx1 = col_x0 + int(col_w * 0.91)
-    text_zone = comp[36 : pane_h - 130, tx0:tx1, :]
+    # Compute worst-case foreground contrast across the actual reading area
+    tx0 = rel_col_x0 + int(col_w * 0.09)
+    tx1 = rel_col_x0 + int(col_w * 0.91)
+    text_zone = comp[36 : pane_h - 140, tx0:tx1, :]
     lums = 0.2126 * (text_zone[:, :, 0] / 255.0) + 0.7152 * (text_zone[:, :, 1] / 255.0) + 0.0722 * (text_zone[:, :, 2] / 255.0)
     fg_lum = rel_lum(fg_rgba)
     target_px = text_zone[np.unravel_index(int(np.argmin(lums) if fg_lum < 0.5 else np.argmax(lums)), lums.shape)]
@@ -206,56 +404,90 @@ def render_chat_simulation(
         return worst_ratio
 
     PREVIEWS_DIR.mkdir(parents=True, exist_ok=True)
-    canvas = Image.new("RGB", (vw, vh), sb_rgb)
+    fonts = get_ui_fonts()
+    canvas = Image.new("RGB", (CANVAS_W, CANVAS_H), parse_hex(seeds["background"])[:3])
     pane = Image.fromarray(np.clip(comp, 0, 255).astype(np.uint8), mode="RGB")
-    canvas.paste(pane, (0, bar_h))
+    canvas.paste(pane, (SIDEBAR_W, BAR_H))
 
     draw = ImageDraw.Draw(canvas, "RGBA")
-    try:
-        font = ImageFont.truetype("arial.ttf", 17)
-        font_sm = ImageFont.truetype("arial.ttf", 14)
-        font_code = ImageFont.truetype("consola.ttf", 15)
-    except Exception:
-        font = font_sm = font_code = ImageFont.load_default()
+    draw_app_chrome(draw, fonts, label, mode, seeds, active_idx=0)
 
-    draw.line([(0, bar_h - 1), (vw, bar_h - 1)], fill=(*border_rgba[:3], int(round(border_rgba[3] * 255))), width=1)
-    draw.text((22, 12), f"Gemini Starlight / {wp_path.stem}", fill=(*fg_rgb, 235), font=font_sm)
-    draw.text((vw - 110, 12), "—   □   ×", fill=(*fg_rgb, 175), font=font_sm)
+    col_x0 = SIDEBAR_W + rel_col_x0
+    col_x1 = SIDEBAR_W + rel_col_x1
+    abs_tx0 = SIDEBAR_W + tx0
+    abs_tx1 = SIDEBAR_W + tx1
 
+    # Subtle vertical veil guide hairlines
     hx_l = col_x0 + int(col_w * 0.02)
     hx_r = col_x1 - int(col_w * 0.02)
-    draw.line([(hx_l, bar_h + 24), (hx_l, vh - 24)], fill=(*prim_rgb, 34), width=1)
-    draw.line([(hx_r, bar_h + 24), (hx_r, vh - 24)], fill=(*prim_rgb, 34), width=1)
+    draw.line([(hx_l, BAR_H + 24), (hx_l, CANVAS_H - 24)], fill=(*prim_rgb, 36), width=1)
+    draw.line([(hx_r, BAR_H + 24), (hx_r, CANVAS_H - 24)], fill=(*prim_rgb, 36), width=1)
 
-    card_fill = (*card_rgba[:3], int(round(card_rgba[3] * 255)))
-    bd_fill = (*border_rgba[:3], int(round(min(1.0, border_rgba[3] * 1.25) * 255)))
-    draw.rounded_rectangle([18, 250, 290, 342], radius=14, fill=card_fill, outline=bd_fill, width=1)
-    draw.text((34, 268), "Active Workspace", fill=(*fg_rgb, 235), font=font_sm)
-    draw.text((34, 292), "Gemini Starlight · Live Preview", fill=(*fg_rgb, 150), font=font_sm)
-    draw.text((34, 314), f"Min col contrast: {worst_ratio:.2f}:1", fill=(*prim_rgb, 235), font=font_sm)
+    card_fill = (*card_rgba[:3], int(round(min(0.96, max(0.86, card_rgba[3])) * 255)))
+    cb_outline = (*cb_rgba[:3], int(round(min(1.0, max(0.22, cb_rgba[3] * 1.4)) * 255)))
 
-    draw.rounded_rectangle([col_x1 - 310, bar_h + 38, col_x1 - 58, bar_h + 84], radius=22, fill=card_fill, outline=bd_fill, width=1)
-    draw.text((col_x1 - 284, bar_h + 52), "简单介绍一下你的新主题", fill=(*fg_rgb, 240), font=font_sm)
+    # User prompt bubble (top-right of reading column, auto-sized to text)
+    prompt_text = "简单介绍一下这套动态主题的配色与壁纸设计"
+    p_bb = draw.textbbox((0, 0), prompt_text, font=fonts["ui_md"])
+    p_w = (p_bb[2] - p_bb[0]) + 44
+    p_h = 46
+    p_box = (abs_tx1 - p_w, BAR_H + 46, abs_tx1, BAR_H + 46 + p_h)
+    draw.rounded_rectangle(p_box, radius=23, fill=card_fill, outline=cb_outline, width=1)
+    draw_centered_text(draw, p_box, prompt_text, fonts["ui_md"], (*fg_rgb, 240))
 
-    rx = tx0 + 18
-    draw.text((rx, bar_h + 124), "Thought for 3s  >", fill=(*fg_rgb, 145), font=font_sm)
-    draw.text((rx, bar_h + 158), "Analyzed wallpaper HSL palette and chatColumn veil", fill=(*fg_rgb, 165), font=font_sm)
-    draw.text((rx, bar_h + 206), "Now Gemini-chan stays softly visible during chat while the", fill=(*fg_rgb, 245), font=font)
-    draw.text((rx, bar_h + 234), "feathered frosted veil keeps prose and code sharp.", fill=(*fg_rgb, 245), font=font)
+    # Assistant thinking row & clean Chinese prose directly over feathered veil
+    rx = abs_tx0 + 6
+    draw.text((rx, BAR_H + 124), "已思考 2s ›", fill=(*fg_rgb, 145), font=fonts["ui_sm"])
+    draw.text((rx, BAR_H + 166), "这套主题采用 60 帧、5 秒无缝循环动态 WebP 壁纸，", fill=(*fg_rgb, 245), font=fonts["ui_lg"])
+    draw.text((rx, BAR_H + 198), "并配合羽化磨砂阅读栏遮罩，在保留角色画面的同时确保正文与代码清晰易读。", fill=(*fg_rgb, 245), font=fonts["ui_lg"])
 
-    draw.rounded_rectangle([rx, bar_h + 286, tx1 - 18, bar_h + 412], radius=12, fill=(*fg_rgb, 12), outline=bd_fill, width=1)
-    kw = parse_hex(syntax.get("keyword", fg_hex))[:3]
-    st = parse_hex(syntax.get("string", fg_hex))[:3]
-    cm = parse_hex(syntax.get("comment", fg_hex))[:3]
-    draw.text((rx + 18, bar_h + 306), "// Chat wallpaper stays active with a soft reading veil", fill=(*cm, 245), font=font_code)
-    draw.text((rx + 18, bar_h + 334), "const", fill=(*kw, 245), font=font_code)
-    draw.text((rx + 74, bar_h + 334), "theme =", fill=(*fg_rgb, 240), font=font_code)
-    draw.text((rx + 148, bar_h + 334), f'"{wp_path.stem}"', fill=(*st, 245), font=font_code)
-    draw.text((rx + 18, bar_h + 362), "opacity: { home: 0.95, chat: 0.60, chatColumn: 1.0 }", fill=(*fg_rgb, 230), font=font_code)
+    # Translucent syntax-highlighted JSON card
+    code_y0 = BAR_H + 258
+    code_h = 266
+    draw.rounded_rectangle([rx, code_y0, abs_tx1, code_y0 + code_h], radius=14, fill=(*fg_rgb, 14), outline=cb_outline, width=1)
+    header_h = 34
+    draw.line([(rx, code_y0 + header_h), (abs_tx1, code_y0 + header_h)], fill=cb_outline, width=1)
+    draw_vcentered_text(draw, rx + 18, code_y0, code_y0 + header_h, "theme.json", fonts["ui_xs"], (*fg_rgb, 160))
 
-    draw.rounded_rectangle([col_x0 + 42, vh - 118, col_x1 - 42, vh - 26], radius=18, fill=card_fill, outline=bd_fill, width=1)
-    draw.text((col_x0 + 68, vh - 86), "Ask anything, @ to mention, / for actions", fill=(*fg_rgb, 145), font=font_sm)
-    draw.ellipse([col_x1 - 92, vh - 72, col_x1 - 58, vh - 38], fill=(*prim_rgb, 255))
+    c_cm = (*parse_hex(syntax.get("comment", seeds["foreground"]))[:3], 240)
+    c_kw = (*parse_hex(syntax.get("keyword", seeds["primary"]))[:3], 245)
+    c_pr = (*parse_hex(syntax.get("property", seeds["foreground"]))[:3], 245)
+    c_st = (*parse_hex(syntax.get("string", seeds["foreground"]))[:3], 245)
+    c_nu = (*parse_hex(syntax.get("number", seeds["foreground"]))[:3], 245)
+    c_pu = (*parse_hex(syntax.get("punctuation", seeds["foreground"]))[:3], 235)
+    theme_id = f"gemini-{wp_path.stem.replace('-home', '')}"
+
+    def draw_tokens(y: int, tokens: Sequence[Tuple[str, Tuple[int, int, int, int]]]) -> None:
+        x = rx + 20
+        for txt, color in tokens:
+            draw.text((x, y), txt, fill=color, font=fonts["code"])
+            bb = draw.textbbox((0, 0), txt, font=fonts["code"])
+            x += bb[2] - bb[0]
+
+    ly = code_y0 + header_h + 18
+    step = 26
+    draw_tokens(ly + step * 0, [("// Animated WebP wallpaper paired with a feathered reading veil", c_cm)])
+    draw_tokens(ly + step * 1, [("{", c_pu)])
+    draw_tokens(ly + step * 2, [("  \"id\"", c_pr), (": ", c_pu), (f'"{theme_id}"', c_st), (",", c_pu)])
+    draw_tokens(ly + step * 3, [("  \"label\"", c_pr), (": ", c_pu), (f'"{label}"', c_st), (",", c_pu)])
+    draw_tokens(ly + step * 4, [("  \"mode\"", c_pr), (": ", c_pu), (f'"{mode}"', c_st), (",", c_pu)])
+    draw_tokens(ly + step * 5, [("  \"wallpaper\"", c_pr), (": ", c_pu), (f'"{wp_path.name}"', c_st), (",", c_pu)])
+    draw_tokens(ly + step * 6, [("  \"loopSeconds\"", c_pr), (": ", c_pu), ("5", c_nu), (",  ", c_pu), ("\"frames\"", c_kw), (": ", c_pu), ("60", c_nu)])
+    draw_tokens(ly + step * 7, [("}", c_pu)])
+
+    # Bottom composer card matching Home view
+    comp_h = 104
+    comp_box = (rx, CANVAS_H - 130, abs_tx1, CANVAS_H - 130 + comp_h)
+    draw.rounded_rectangle(comp_box, radius=18, fill=card_fill, outline=cb_outline, width=1)
+    draw.text((comp_box[0] + 24, comp_box[1] + 22), "继续提问，@ 引用文件，/ 调用命令", fill=(*fg_rgb, 145), font=fonts["ui_md"])
+    mode_title = "Light" if mode.lower() == "light" else "Dark"
+    tag_text = f"{label} · {mode_title}"
+    t_bb = draw.textbbox((0, 0), tag_text, font=fonts["ui_xs"])
+    tag_w = (t_bb[2] - t_bb[0]) + 26
+    tag_box = (comp_box[0] + 20, comp_box[3] - 40, comp_box[0] + 20 + tag_w, comp_box[3] - 14)
+    draw.rounded_rectangle(tag_box, radius=13, fill=(*prim_rgb, 32), outline=(*prim_rgb, 90), width=1)
+    draw_centered_text(draw, tag_box, tag_text, fonts["ui_xs"], (*fg_rgb, 220))
+    draw_send_button(draw, comp_box[2] - 32, comp_box[3] - 28, 17, prim_rgb, pfg_rgb)
 
     canvas.save(out_path, format="PNG")
     return worst_ratio
@@ -298,12 +530,12 @@ def main() -> int:
 
     theme_files = sorted((PLUGIN_DIR / "themes").glob("*.json"))
     print(f"\n=== Themes ({len(theme_files)}) ===")
-    framing_targets = {
-        "gemini-clear-sky-light": "framing-clear-sky.png",
-        "gemini-golden-dawn-light": "framing-golden-dawn.png",
-        "gemini-sakura-violet-light": "framing-sakura-violet.png",
-        "gemini-clear-sky-dark": "framing-clear-sky-dark.png",
-        "gemini-prism-night-dark": "framing-prism-dark.png",
+    home_targets = {
+        "gemini-clear-sky-light": "home-clear-sky.png",
+        "gemini-golden-dawn-light": "home-golden-dawn.png",
+        "gemini-sakura-violet-light": "home-sakura-violet.png",
+        "gemini-clear-sky-dark": "home-clear-sky-dark.png",
+        "gemini-prism-night-dark": "home-prism-dark.png",
     }
     chat_targets = {
         "gemini-clear-sky-light": "chat-clear-sky.png",
@@ -319,6 +551,8 @@ def main() -> int:
             errors.append(f"{tf.name}: exceeds 64 KiB ({raw_bytes})")
         data = json.loads(tf.read_text(encoding="utf-8"))
         tid = data.get("id", tf.stem)
+        label = data.get("label", tid)
+        mode = str(data.get("mode", "dark")).lower()
         seeds = data["seeds"]
         bg = parse_hex(seeds["background"])
         fg = parse_hex(seeds["foreground"])
@@ -387,7 +621,7 @@ def main() -> int:
                 else:
                     wp_info.append(f"{slot}={src.name}({im.size[0]}x{im.size[1]},{sz/1024:.0f}KiB)")
 
-                if slot == "home" and tid in framing_targets:
+                if slot == "home" and tid in home_targets:
                     arr = np.array(im.convert("RGB"), dtype=np.float32)
                     h, w, _ = arr.shape
                     left_avg = arr[int(h * 0.25) : int(h * 0.72), int(w * 0.05) : int(w * 0.40), :].mean(axis=(0, 1))
@@ -399,11 +633,11 @@ def main() -> int:
                     if not args.no_render:
                         render_home_simulation(
                             src,
-                            seeds["background"],
-                            seeds.get("card", seeds["background"]),
-                            seeds["foreground"],
+                            label,
+                            mode,
+                            seeds,
                             float(cfg.get("opacity", 1.0)),
-                            PREVIEWS_DIR / framing_targets[tid],
+                            PREVIEWS_DIR / home_targets[tid],
                         )
                     wp_info.append(f"fg/card@wp={r_wp_card:.2f}:1")
 
@@ -412,12 +646,9 @@ def main() -> int:
                     col_op = float(col_cfg.get("opacity", 1.0)) if col_cfg else 0.0
                     worst_chat = render_chat_simulation(
                         src,
-                        seeds["background"],
-                        seeds.get("sidebar", seeds["background"]),
-                        seeds.get("border", "#80808030"),
-                        seeds.get("card", seeds["background"]),
-                        seeds["foreground"],
-                        seeds["primary"],
+                        label,
+                        mode,
+                        seeds,
                         data.get("syntax", {}),
                         float(cfg.get("opacity", 1.0)),
                         col_op,
@@ -428,7 +659,7 @@ def main() -> int:
                     if worst_chat < 4.5:
                         errors.append(f"{tf.name}: worst-case chat reading-column contrast {worst_chat:.2f}:1 < 4.5:1")
 
-        print(f"  [OK] {tid} | mode={data['mode']} | minContrast={min_r:.2f}:1 | " + ", ".join(wp_info))
+        print(f"  [OK] {tid} | mode={mode} | minContrast={min_r:.2f}:1 | " + ", ".join(wp_info))
 
     anim_boxes = {
         "sky-light-home.webp": (0.32, 0.44, 0.68, 0.75),

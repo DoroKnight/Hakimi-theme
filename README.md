@@ -22,36 +22,52 @@
 
 ## 效果预览
 
-以下预览图由 `scripts/verify_theme_plugin.py` 按 Antigravity 官方 `object-cover` 裁剪、首页渐隐遮罩及聊天阅读栏羽化遮罩模拟生成。
+以下界面预览由 `scripts/verify_theme_plugin.py` 按 Antigravity 官方 `object-cover` 裁剪、首页渐隐遮罩与聊天阅读栏羽化遮罩模拟生成。
 
 ### Gemini Clear Sky (Light)
 
-![Gemini Clear Sky Light 首页多分辨率构图](previews/framing-clear-sky.png)
-![Gemini Clear Sky Light 聊天界面预览](previews/chat-clear-sky.png)
+| 首页效果 (Home) | 聊天效果 (Chat) |
+| --- | --- |
+| ![Gemini Clear Sky Light 首页效果](previews/home-clear-sky.png) | ![Gemini Clear Sky Light 聊天效果](previews/chat-clear-sky.png) |
 
 ### Gemini Clear Sky (Dark)
 
-![Gemini Clear Sky Dark 首页多分辨率构图](previews/framing-clear-sky-dark.png)
-![Gemini Clear Sky Dark 聊天界面预览](previews/chat-clear-sky-dark.png)
+| 首页效果 (Home) | 聊天效果 (Chat) |
+| --- | --- |
+| ![Gemini Clear Sky Dark 首页效果](previews/home-clear-sky-dark.png) | ![Gemini Clear Sky Dark 聊天效果](previews/chat-clear-sky-dark.png) |
 
 ### Gemini Sakura Violet (Light)
 
-![Gemini Sakura Violet 首页多分辨率构图](previews/framing-sakura-violet.png)
-![Gemini Sakura Violet 聊天界面预览](previews/chat-sakura-violet.png)
+| 首页效果 (Home) | 聊天效果 (Chat) |
+| --- | --- |
+| ![Gemini Sakura Violet 首页效果](previews/home-sakura-violet.png) | ![Gemini Sakura Violet 聊天效果](previews/chat-sakura-violet.png) |
 
 ### Gemini Golden Dawn (Light)
 
-![Gemini Golden Dawn 首页多分辨率构图](previews/framing-golden-dawn.png)
-![Gemini Golden Dawn 聊天界面预览](previews/chat-golden-dawn.png)
+| 首页效果 (Home) | 聊天效果 (Chat) |
+| --- | --- |
+| ![Gemini Golden Dawn 首页效果](previews/home-golden-dawn.png) | ![Gemini Golden Dawn 聊天效果](previews/chat-golden-dawn.png) |
 
 ### Gemini Starlight Prism (Dark)
 
-![Gemini Starlight Prism 首页多分辨率构图](previews/framing-prism-dark.png)
-![Gemini Starlight Prism 聊天界面预览](previews/chat-prism-dark.png)
+| 首页效果 (Home) | 聊天效果 (Chat) |
+| --- | --- |
+| ![Gemini Starlight Prism 首页效果](previews/home-prism-dark.png) | ![Gemini Starlight Prism 聊天效果](previews/chat-prism-dark.png) |
+
+<details>
+<summary>展开查看 5 套动态壁纸实时循环效果（60 帧 WebP）</summary>
+
+| 主题 | 动态壁纸原图 |
+| --- | --- |
+| `Gemini Clear Sky` (Light) | ![Gemini Clear Sky Light 动态壁纸](assets/sky-light-home.webp) |
+| `Gemini Clear Sky` (Dark) | ![Gemini Clear Sky Dark 动态壁纸](assets/sky-dark-home.webp) |
+| `Gemini Sakura Violet` (Light) | ![Gemini Sakura Violet 动态壁纸](assets/sakura-light-home.webp) |
+| `Gemini Golden Dawn` (Light) | ![Gemini Golden Dawn 动态壁纸](assets/dawn-light-home.webp) |
+| `Gemini Starlight Prism` (Dark) | ![Gemini Starlight Prism 动态壁纸](assets/prism-dark-home.webp) |
+
+</details>
 
 ## 安装方式
-
-发布到 GitHub 后，请将下方命令中的 `<your-username>` 替换为你的实际 GitHub 用户名。
 
 ### 方式一：直接克隆到 Antigravity 插件目录（推荐）
 
@@ -60,13 +76,13 @@
 **Windows (PowerShell)**
 
 ```powershell
-git clone https://github.com/<your-username>/gemini-starlight-theme.git "$env:USERPROFILE\.gemini\config\plugins\gemini-starlight-theme"
+git clone https://github.com/DoroKnight/Hakimi-theme.git "$env:USERPROFILE\.gemini\config\plugins\gemini-starlight-theme"
 ```
 
 **macOS / Linux**
 
 ```bash
-git clone https://github.com/<your-username>/gemini-starlight-theme.git ~/.gemini/config/plugins/gemini-starlight-theme
+git clone https://github.com/DoroKnight/Hakimi-theme.git ~/.gemini/config/plugins/gemini-starlight-theme
 ```
 
 ### 方式二：先克隆到任意目录，再用安装脚本复制运行时文件
@@ -76,16 +92,16 @@ git clone https://github.com/<your-username>/gemini-starlight-theme.git ~/.gemin
 **Windows (PowerShell)**
 
 ```powershell
-git clone https://github.com/<your-username>/gemini-starlight-theme.git
-cd gemini-starlight-theme
+git clone https://github.com/DoroKnight/Hakimi-theme.git
+cd Hakimi-theme
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install.ps1
 ```
 
 **macOS / Linux**
 
 ```bash
-git clone https://github.com/<your-username>/gemini-starlight-theme.git
-cd gemini-starlight-theme
+git clone https://github.com/DoroKnight/Hakimi-theme.git
+cd Hakimi-theme
 bash ./scripts/install.sh
 ```
 
@@ -122,11 +138,11 @@ python scripts/verify_theme_plugin.py --no-render
 ## 仓库结构
 
 ```text
-gemini-starlight-theme/
+Hakimi-theme/
 ├── plugin.json                 # Antigravity 插件清单
 ├── themes/                     # 5 套主题配色与壁纸配置 JSON
 ├── assets/                     # 动态 WebP、静态 WebP 备选、SVG 遮罩与图标
-├── previews/                   # 5 套主题的首页构图与聊天界面模拟预览图
+├── previews/                   # 5 套主题的首页（home-*）与聊天（chat-*）模拟预览图
 ├── scripts/
 │   ├── install.ps1             # Windows 校验与安装脚本
 │   ├── install.sh              # macOS / Linux 校验与安装脚本
